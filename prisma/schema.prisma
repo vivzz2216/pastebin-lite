@@ -1,0 +1,23 @@
+// Prisma schema for Pastebin-Lite
+
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Connection URL is supplied via the driver adapter at runtime
+  // (see lib/prisma.ts) and via prisma.config.ts for CLI operations.
+}
+
+model Paste {
+  id        String    @id
+  content   String
+  createdAt DateTime  @default(now()) @map("created_at")
+  expiresAt DateTime? @map("expires_at")
+  maxViews  Int?      @map("max_views")
+  viewCount Int       @default(0) @map("view_count")
+
+  @@map("pastes")
+}
